@@ -3,9 +3,17 @@
 **Experimental Kubernetes and Docker Compose setups for [CogOS](https://github.com/myrgic/cogos).**
 
 CogOS is meant to run directly on your own computer, and that is the way to try it
-first. These charts are a starting point for running the kernel in a container. They
-haven't been tested in a real cluster, and no container images are published, so you
-build your own.
+first. These charts are a starting point for running the kernel in a container.
+
+**Neither way below works with the current kernel.** Two things need mending first:
+
+- The `Dockerfile` in `cogos` doesn't build. It uses Go 1.24 where the kernel needs 1.25,
+  and it downloads modules before copying in the kernel's own packages.
+- The kernel listens on `127.0.0.1` unless told otherwise, and neither the compose file
+  nor the chart passes `--bind`, so nothing outside the container reaches it.
+
+No container images are published, and the charts haven't been tested in a real cluster.
+The steps are here for whoever picks this up.
 
 ## Docker Compose
 
